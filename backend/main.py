@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from database import engine, SessionLocal
 import models, schemas, auth
 from fastapi.middleware.cors import CORSMiddleware
+import os
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -67,3 +68,11 @@ def apply_job(data: schemas.ApplyJob, db: Session = Depends(get_db)):
     db.add(application)
     db.commit()
     return {"message": "Applied successfully"}
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 10000))
+    )
